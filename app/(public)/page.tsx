@@ -25,8 +25,8 @@ import { getStancyEdit } from '@/lib/actions/edit'
 import { getRecommends } from '@/lib/actions/recommends'
 import { getBanners } from '@/lib/actions/banners'
 
-export const revalidate = 60
-export const dynamic = 'force-static'
+export const revalidate = 0
+export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
   const [
