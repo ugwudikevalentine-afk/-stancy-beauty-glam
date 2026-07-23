@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
+/* =========================================
+   BRAND CSS VARIABLES
+========================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-gold: #C9A84C;
+  --color-purple: #3D1F5E;
+  --color-ivory: #FAF6F1;
+  --color-nude: #E8D5C4;
+  --color-charcoal: #2C2C2C;
+  --color-blush: #F2E8E1;
+  --color-cream: #FFFDF9;
+  --color-mist: #9B8EA0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* =========================================
+   FONT UTILITIES
+========================================= */
+.font-display {
+  font-family: var(--font-display), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.font-body {
+  font-family: var(--font-body), sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =========================================
+   GOLD DIVIDER
+========================================= */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold),
+    transparent
+  );
+  border: none;
+  margin: 0;
+}
+
+/* =========================================
+   SECTION BACKGROUNDS
+========================================= */
+.bg-section-ivory {
+  background-color: var(--color-ivory);
+}
+
+.bg-section-nude {
+  background-color: var(--color-nude);
+}
+
+.bg-section-blush {
+  background-color: var(--color-blush);
+}
+
+.bg-section-purple {
+  background-color: var(--color-purple);
+}
+
+.bg-section-charcoal {
+  background-color: var(--color-charcoal);
+}
+
+/* =========================================
+   TEXT UTILITIES
+========================================= */
+.text-gold {
+  color: var(--color-gold);
+}
+
+.text-purple {
+  color: var(--color-purple);
+}
+
+.text-ivory {
+  color: var(--color-ivory);
+}
+
+.text-mist {
+  color: var(--color-mist);
+}
+
+.text-charcoal {
+  color: var(--color-charcoal);
+}
+
+/* =========================================
+   EDITORIAL LABEL
+========================================= */
+.editorial-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-purple);
+  border-radius: 999px;
+}
+
+/* =========================================
+   SELECTION
+========================================= */
+::selection {
+  background: var(--color-purple);
+  color: var(--color-ivory);
 }
