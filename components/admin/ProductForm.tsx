@@ -41,6 +41,20 @@ const availabilityOptions = [
   { value: 'coming-soon', label: 'Coming Soon' },
 ]
 
+// AVAILABLE TAGS — shown as checkboxes
+const availableTags = [
+  { value: 'featured',          label: '⭐ Featured' },
+  { value: 'new-arrival',       label: '✨ New Arrival' },
+  { value: 'trending',          label: '🔥 Trending' },
+  { value: 'staff-pick',        label: '💎 Staff Pick' },
+  { value: 'best-seller',       label: '🏆 Best Seller' },
+  { value: 'recommends',        label: '👌 STANCY Recommends' },
+  { value: 'mens-collection',   label: "👔 Men's Collection" },
+  { value: 'womens-collection', label: "👗 Women's Collection" },
+  { value: 'gift-set',          label: '🎁 Gift Set' },
+  { value: 'beauty',            label: '💄 Beauty' },
+]
+
 const inputStyles = cn(
   'w-full px-4 py-3 rounded-btn',
   'border border-[#E8D5C4]',
@@ -64,6 +78,9 @@ export default function ProductForm({
   const [images, setImages] = useState<string[]>(
     product?.images || []
   )
+  const [selectedTags, setSelectedTags] = useState<string[]>(
+    product?.tags || []
+  )
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const {
@@ -81,6 +98,7 @@ export default function ProductForm({
       collection_type: product?.collection_type || null,
       availability: product?.availability || 'available',
       images: product?.images || [],
+      tags: product?.tags || [],
       is_featured: product?.is_featured || false,
       is_active: product?.is_active ?? true,
       sort_order: product?.sort_order || 0,
@@ -90,6 +108,14 @@ export default function ProductForm({
   const handleImagesChange = (newImages: string[]) => {
     setImages(newImages)
     setValue('images', newImages, { shouldValidate: true })
+  }
+
+  const toggleTag = (tag: string) => {
+    const newTags = selectedTags.includes(tag)
+      ? selectedTags.filter((t) => t !== tag)
+      : [...selectedTags, tag]
+    setSelectedTags(newTags)
+    setValue('tags', newTags)
   }
 
   const onSubmit = async (data: ProductFormData) => {
@@ -109,6 +135,7 @@ export default function ProductForm({
         collection_type: data.collection_type ?? null,
         availability: data.availability,
         images: images,
+        tags: selectedTags,
         is_featured: data.is_featured ?? false,
         is_active: data.is_active ?? true,
         sort_order: data.sort_order ?? 0,
@@ -211,7 +238,7 @@ export default function ProductForm({
             {/* Category + Collection Type */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className={labelStyles}>Category *</label>
+                <label className={labelStyles}>Primary Category *</label>
                 <select
                   {...register('category')}
                   className={inputStyles}
@@ -253,6 +280,70 @@ export default function ProductForm({
                 ))}
               </select>
             </div>
+          </div>
+
+          {/* TAGS CARD */}
+          <div className={cn(
+            'bg-[#FFFDF9] rounded-card p-6',
+            'border border-[#E8D5C4]',
+            'flex flex-col gap-5'
+          )}>
+            <div>
+              <h3 className="font-display font-light text-lg text-[#3D1F5E]">
+                Show This Product In
+              </h3>
+              <p className="font-body text-xs text-[#9B8EA0] mt-1">
+                Select all sections where this product should appear.
+                One product can be in multiple sections.
+              </p>
+            </div>
+            <div className="gold-divider" />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {availableTags.map((tag) => (
+                <label
+                  key={tag.value}
+                  className={cn(
+                    'flex items-center gap-3 p-3 rounded-btn cursor-pointer',
+                    'border transition-all duration-200',
+                    selectedTags.includes(tag.value)
+                      ? 'border-[#3D1F5E] bg-[#3D1F5E]/5'
+                      : 'border-[#E8D5C4] hover:border-[#3D1F5E]/50'
+                  )}
+                >
+                  <input
+                    type="checkbox"
+                    checked={selectedTags.includes(tag.value)}
+                    onChange={() => toggleTag(tag.value)}
+                    className="w-5 h-5 accent-[#3D1F5E]"
+                  />
+                  <span className="font-body text-sm text-[#3D1F5E]">
+                    {tag.label}
+                  </span>
+                </label>
+              ))}
+            </div>
+
+            {selectedTags.length > 0 && (
+              <div className="pt-3 border-t border-[#E8D5C4]">
+                <p className="font-body text-xs text-[#9B8EA0] mb-2">
+                  Selected: {selectedTags.length} tag{selectedTags.length !== 1 ? 's' : ''}
+                </p>
+                <div className="flex flex-wrap gap-1">
+                  {selectedTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className={cn(
+                        'font-body text-xs px-2 py-1 rounded-full',
+                        'bg-[#3D1F5E] text-[#FAF6F1]'
+                      )}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Images Card */}

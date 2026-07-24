@@ -16,8 +16,10 @@ import ContactSection from '@/components/sections/ContactSection'
 
 import {
   getFeaturedProducts,
-  getProductsByCategory,
   getFragranceSkinProducts,
+  getMensProducts,
+  getWomensProducts,
+  getProductsByTag,
 } from '@/lib/actions/products'
 import { getJournalPosts } from '@/lib/actions/journal'
 import { getStories } from '@/lib/actions/stories'
@@ -38,6 +40,7 @@ export default async function HomePage() {
     mensProducts,
     womensProducts,
     fragranceSkinProducts,
+    recommendedProducts,
     journalPosts,
     stories,
     edits,
@@ -48,9 +51,10 @@ export default async function HomePage() {
     getFeaturedProducts('trending', 8),
     getFeaturedProducts('new-arrival', 8),
     getFeaturedProducts('staff-pick', 8),
-    getProductsByCategory('mens', 5),
-    getProductsByCategory('womens', 5),
+    getMensProducts(5),
+    getWomensProducts(5),
     getFragranceSkinProducts(12),
+    getProductsByTag('recommends', 8),
     getJournalPosts({ limit: 6 }),
     getStories(),
     getStancyEdit(),
@@ -78,7 +82,10 @@ export default async function HomePage() {
       <StancyStoriesSection stories={stories} />
       <StancyEditSection edits={edits} />
       <GiftConciergSection />
-      <StancyRecommendsSection recommends={recommends} />
+      <StancyRecommendsSection
+        recommends={recommends}
+        recommendedProducts={recommendedProducts}
+      />
       <FindUsSection />
       <ContactSection />
     </>

@@ -27,6 +27,18 @@ export type Availability =
   | 'sold-out'
   | 'coming-soon'
 
+export type ProductTag =
+  | 'featured'
+  | 'new-arrival'
+  | 'trending'
+  | 'staff-pick'
+  | 'best-seller'
+  | 'recommends'
+  | 'mens-collection'
+  | 'womens-collection'
+  | 'gift-set'
+  | 'beauty'
+
 export interface Product {
   id: string
   name: string
@@ -37,6 +49,7 @@ export interface Product {
   collection_type: CollectionType | null
   availability: Availability
   images: string[]
+  tags: string[]
   is_featured: boolean
   is_active: boolean
   sort_order: number
@@ -52,6 +65,7 @@ export type ProductInput = {
   collection_type: CollectionType | null
   availability: Availability
   images: string[]
+  tags: string[]
   is_featured: boolean
   is_active: boolean
   sort_order: number

@@ -57,10 +57,15 @@ export default function FragranceSkinSection({
   const [activeCategory, setActiveCategory] =
     useState<ProductCategory | 'all'>('all')
 
+  // UPDATED — filter by category OR tag
   const filteredProducts =
     activeCategory === 'all'
       ? products
-      : products.filter((p) => p.category === activeCategory)
+      : products.filter(
+          (p) =>
+            p.category === activeCategory ||
+            p.tags?.includes(activeCategory)
+        )
 
   const isEmpty = products.length === 0
 

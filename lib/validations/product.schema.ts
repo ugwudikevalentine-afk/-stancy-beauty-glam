@@ -45,6 +45,10 @@ export const productSchema = z.object({
     .array(z.string())
     .min(1, "At least one image is required"),
 
+  tags: z
+    .array(z.string())
+    .optional(),
+
   is_featured: z.boolean().optional(),
   is_active: z.boolean().optional(),
   sort_order: z.number().optional(),
@@ -58,6 +62,7 @@ export type ProductFormData = {
   collection_type: "featured" | "new-arrival" | "trending" | "staff-pick" | null | undefined
   availability: "available" | "sold-out" | "coming-soon"
   images: string[]
+  tags: string[]
   is_featured: boolean
   is_active: boolean
   sort_order: number
